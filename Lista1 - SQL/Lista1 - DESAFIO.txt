@@ -1,0 +1,39 @@
+-- Cria banco de dados
+CREATE DATABASE jogos
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE jogos;
+
+-- Cria tabela "desenvolvedoras"
+CREATE TABLE desenvolvedoras (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    pais VARCHAR(50),
+    ano_fundacao YEAR
+);
+
+-- Cria tabela "jogos"
+CREATE TABLE jogos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100),
+    genero VARCHAR(50),
+    plataforma VARCHAR(50),
+    data_lancamento DATE,
+    preco DECIMAL(10,2),
+    desenvolvedora_id INT,
+    FOREIGN KEY (desenvolvedora_id)
+        REFERENCES desenvolvedoras(id)
+);
+
+-- Insere dados em "desenvolvedoras"
+INSERT INTO desenvolvedoras (nome, pais, ano_fundacao)
+VALUES
+('Nintendo', 'Japão', 1889),
+('Rockstar Games', 'Estados Unidos', 1998);
+
+-- Insere dados em "jogos"
+INSERT INTO jogos (titulo, genero, plataforma, data_lancamento, desenvolvedora)
+VALUES
+('Ghost Recon Wildlands', 'tatico', 'xbox', '2017-03-07', 'Ubisoft'),
+('GTA V', 'Ação', 'PC', '2013-09-17', 'Rockstar Games');

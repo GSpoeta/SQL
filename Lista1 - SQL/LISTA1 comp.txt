@@ -1,0 +1,171 @@
+-- Cria banco de dados "escola" com suporte a caracteres acentuados
+CREATE DATABASE escola
+default CHARACTER SET utf8mb4
+default COLLATE utf8mb4_unicode_ci;
+
+-- Selecionar o banco de dados
+USE escola;
+
+--  Criar tabela "alunos"
+CREATE TABLE alunos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    data_nascimento DATE,
+    turma VARCHAR(10),
+    email VARCHAR(100)
+);
+
+-- Insere um aluno na tabela "alunos"
+INSERT INTO alunos (nome, data_nascimento, turma, email)
+VALUES ('João Silva', '2005-03-15', '8A', 'joao.silva@email.com');
+
+-- Cria tabela "professores"
+CREATE TABLE professores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    disciplina VARCHAR(100),
+    salario DECIMAL(7,2)
+);
+
+-- Insere dois professores
+INSERT INTO professores (nome, disciplina, salario)
+VALUES
+('Maria Oliveira', 'Matemática', 4500.50),
+('Carlos Souza', 'História', 3800.75);
+
+
+
+-- Cria banco de dados "biblioteca"
+CREATE DATABASE biblioteca
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE biblioteca;
+
+-- Cria tabela "livros"
+CREATE TABLE livros (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150),
+    autor VARCHAR(100),
+    ano_publicacao YEAR,
+    disponivel BOOLEAN
+);
+
+--  Insere três livros
+INSERT INTO livros (titulo, autor, ano_publicacao, disponivel)
+VALUES
+('A fome', TRUE),
+('O Pequeno Príncipe', FALSE),
+('George Orwell', FALSE);
+
+
+
+--  Cria banco de dados "empresa"
+CREATE DATABASE empresa
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE empresa;
+
+--  Cria tabela "funcionarios"
+CREATE TABLE funcionarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    cargo VARCHAR(100),
+    salario DECIMAL(10,2),
+    data_admissao DATE
+);
+
+-- Insere um funcionário
+INSERT INTO funcionarios (nome, cargo, salario, data_admissao)
+VALUES ('Ana Pereira', 'Analista de Sistemas', 5200.00, '2022-08-10');
+
+
+
+-- Cria banco de dados "cinema"
+CREATE DATABASE cinema
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE cinema;
+
+-- Cria tabela "filmes"
+CREATE TABLE filmes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150),
+    diretor VARCHAR(100),
+    genero VARCHAR(50),
+    duracao INT,
+    classificacao_etaria VARCHAR(10)
+);
+
+-- Insere dois filmes
+INSERT INTO filmes (titulo, diretor, genero, duracao, classificacao_etaria)
+VALUES
+('Vingadores: Ultimato', 'Anthony Russo', 'Ação', 181, '12 anos'),
+('Toy Story', 'John Lasseter', 'Animação', 81, 'Livre');
+
+
+
+-- Cria banco de dados "musica"
+CREATE DATABASE musica
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE musica;
+
+-- Cria tabela "albuns"
+CREATE TABLE albuns (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    artista VARCHAR(100),
+    ano_lancamento YEAR,
+    genero VARCHAR(50)
+);
+
+
+
+-- =========================================
+-- DESAFIO: Banco de Dados Próprio
+-- Tema escolhido: Jogos
+-- =========================================
+
+-- Cria banco de dados
+CREATE DATABASE jogos
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE jogos;
+
+-- Cria tabela "desenvolvedoras"
+CREATE TABLE desenvolvedoras (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    pais VARCHAR(50),
+    ano_fundacao YEAR
+);
+
+-- Cria tabela "jogos"
+CREATE TABLE jogos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100),
+    genero VARCHAR(50),
+    plataforma VARCHAR(50),
+    data_lancamento DATE,
+    preco DECIMAL(10,2),
+    desenvolvedora_id INT,
+    FOREIGN KEY (desenvolvedora_id)
+        REFERENCES desenvolvedoras(id)
+);
+
+-- Insere dados em "desenvolvedoras"
+INSERT INTO desenvolvedoras (nome, pais, ano_fundacao)
+VALUES
+('Nintendo', 'Japão', 1889),
+('Rockstar Games', 'Estados Unidos', 1998);
+
+-- Insere dados em "jogos"
+INSERT INTO jogos (titulo, genero, plataforma, data_lancamento, preco, desenvolvedora_id)
+VALUES
+('The Legend of Zelda', 'Aventura', 'Nintendo Switch', '2017-03-03', 299.90, 1),
+('GTA V', 'Ação', 'PC', '2013-09-17', 149.90, 2);

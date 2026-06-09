@@ -1,0 +1,142 @@
+USE escola;
+
+-- alunos da 8A
+SELECT * FROM alunos
+WHERE turma = '8A';
+
+-- nome e email dos professores
+SELECT nome, email FROM professores;
+
+-- indo pra biblioteca
+USE biblioteca;
+
+-- livros disponiveis
+SELECT * FROM livros
+WHERE disponivel = TRUE;
+
+-- empresa
+USE empresa;
+
+-- funcionarios em ordem de salario
+SELECT nome, salario FROM funcionarios
+ORDER BY salario DESC;
+
+-- escola
+USE escola;
+
+-- alunos nascidos depois de 2000
+SELECT * FROM alunos
+WHERE YEAR(data_nascimento) > 2000;
+
+-- salario acima de 3000
+SELECT * FROM professores
+WHERE salario > 3000;
+
+-- biblioteca novamente
+USE biblioteca;
+
+-- livros publicados entre 1990 e 2000
+SELECT * FROM livros
+WHERE ano_publicacao BETWEEN 1990 AND 2000;
+
+-- empresa
+USE empresa;
+
+-- funcionarios antigos
+SELECT * FROM funcionarios
+WHERE data_admissao < '2022-01-01';
+
+-- escola
+USE escola;
+
+-- turma 9B e nascimento depois de 2003
+SELECT * FROM alunos
+WHERE turma = '9B'
+AND YEAR(data_nascimento) > 2003;
+
+-- professores especificos
+SELECT * FROM professores
+WHERE disciplina = 'Matemática'
+OR disciplina = 'Física';
+
+-- biblioteca
+USE biblioteca;
+
+-- autores especificos
+SELECT * FROM livros
+WHERE autor IN ('George R.R. Martin', 'Pedro Alves');
+
+-- empresa
+USE empresa;
+
+-- cargos especificos
+SELECT * FROM funcionarios
+WHERE cargo IN ('Gerente', 'Analista');
+
+-- escola
+USE escola;
+
+-- nomes começando com A
+SELECT * FROM alunos
+WHERE nome LIKE 'A%';
+
+-- livros com amor no titulo
+USE biblioteca;
+
+SELECT * FROM livros
+WHERE titulo LIKE '%amor%';
+
+-- empresa
+USE empresa;
+
+-- cargos terminando em s
+SELECT * FROM funcionarios
+WHERE cargo LIKE '%s';
+
+-- turmas sem repetir
+USE escola;
+
+SELECT DISTINCT turma FROM alunos;
+
+-- generos sem repetir
+USE biblioteca;
+
+SELECT DISTINCT genero FROM livros;
+
+-- total alunos
+USE escola;
+
+SELECT COUNT(*) AS total_alunos
+FROM alunos;
+
+-- media salario professores
+SELECT AVG(salario) AS media_salarial
+FROM professores;
+
+-- livro mais antigo
+USE biblioteca;
+
+SELECT MIN(ano_publicacao) AS livro_mais_antigo
+FROM livros;
+
+-- quantidade alunos por turma
+USE escola;
+
+SELECT turma, COUNT(*) AS quantidade_alunos
+FROM alunos
+GROUP BY turma;
+
+-- media salarial por cargo
+USE empresa;
+
+SELECT cargo, AVG(salario) AS media_salarial
+FROM funcionarios
+GROUP BY cargo;
+
+-- turmas com mais de 1 aluno
+USE escola;
+
+SELECT turma, COUNT(*) AS quantidade_alunos
+FROM alunos
+GROUP BY turma
+HAVING COUNT(*) > 1;

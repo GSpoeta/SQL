@@ -1,0 +1,78 @@
+-- Banco de dados ; DBD
+
+CREATE DATABASE DBD;
+USE DBD;
+
+-- Tabela assassinos
+
+CREATE TABLE assassinos (
+    id_assassino INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    nome_assassino VARCHAR(100) NOT NULL UNIQUE,
+
+    poder_principal VARCHAR(150) NOT NULL,
+
+    velocidade_base DECIMAL(4,2) NOT NULL
+);
+
+-- Tabela partidas
+
+CREATE TABLE partidas (
+    id_partida INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    data_partida DATE NOT NULL,
+
+    mapa VARCHAR(100) NOT NULL,
+
+    sobreviventes_sacrificados TINYINT UNSIGNED NOT NULL,
+
+    id_assassino INT UNSIGNED NOT NULL,
+
+    CONSTRAINT chk_sacrificios
+        CHECK (sobreviventes_sacrificados BETWEEN 0 AND 4),
+
+    CONSTRAINT fk_partida_assassino
+        FOREIGN KEY (id_assassino)
+        REFERENCES assassinos(id_assassino)
+);
+
+-- Cadastro de assassinos
+
+INSERT INTO assassinos
+(nome_assassino, poder_principal, velocidade_base, id_assassino)
+VALUES
+('macaco', 'bananas', 3.70, 1),
+('snoop dog', 'baseado potente', 3.90, 2),
+('Antonio romero ', 'disco marena', 5.40, 5); -- refencia a far cry 6
+
+-- Histórico de partidas
+
+
+INSERT INTO partidas
+(data_partida, mapa, sobreviventes_sacrificados, id_assassino)
+VALUES
+('2025-05-10', 'Faculdade', 2, 1),
+('2025-05-12', 'Senac', 4, 3),
+('2025-05-14', 'Confeitaria', 3, 2),
+('2025-05-15', 'A floresta', 1, 1),
+('2025-05-21', 'Loja de sapato', 1, 3); -- refencia a GTA V
+
+-- Consulta de sacrifícios (média)
+
+SELECT
+    a.nome_assassino,
+    a.poder_principal,
+    a.velocidade_base,
+    a.id_assassino,
+    ROUND(AVG(p.sobreviventes_sacrificados), 2)  AS media_sacrificios
+FROM assassinos a
+INNER JOIN partidas p
+    ON a.id_assassino = p.id_assassino
+GROUP BY
+    a.id_assassino,
+    a.nome_assassino,
+    a.poder_principal,
+    a.velocidade_base;
+
+
+

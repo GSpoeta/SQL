@@ -1,0 +1,25 @@
+-- Cria banco de dados "cinema"
+CREATE DATABASE cinema
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE cinema;
+
+-- Cria tabela "filmes"
+CREATE TABLE filmes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150),
+    diretor VARCHAR(100),
+    genero VARCHAR(50),
+    duracao INT,
+    classificacao_etaria VARCHAR(10)
+);
+
+-- Insere dois filmes
+INSERT INTO filmes (titulo, diretor, genero, duracao, classificacao_etaria)
+VALUES
+('Vingadores: Ultimato', 'Anthony Russo', 'Ação', 181, '12 anos'),
+('Toy Story', 'John Lasseter', 'Animação', 81, 'Livre');
+
+
+

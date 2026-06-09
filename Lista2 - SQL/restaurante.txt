@@ -1,0 +1,14 @@
+CREATE DATABASE restaurante;
+
+USE restaurante;
+
+-- Criando tabela pratos
+CREATE TABLE pratos (
+    nome VARCHAR(100),
+    descricao VARCHAR(255),
+    preco DECIMAL(10,2)
+);
+
+-- Adicionando id como chave primária
+ALTER TABLE pratos
+ADD COLUMN id INT PRIMARY KEY AUTO_INCREMENT FIRST;

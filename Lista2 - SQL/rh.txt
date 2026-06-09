@@ -1,0 +1,35 @@
+-- PARTE 1 - CRIANDO E SELECIONANDO O BANCO
+
+-- Cria banco rh
+CREATE DATABASE rh;
+
+-- Seleciona o banco
+USE rh;
+
+
+-- PARTE 2 - CRIANDO E MODIFICANDO TABELA FUNCIONARIOS
+
+-- Cria tabela funcionarios
+CREATE TABLE funcionarios (
+    nome VARCHAR(100), -- Nome do funcionário
+    cargo VARCHAR(100), -- Cargo do funcionário
+    salario DECIMAL(10,2) -- Salário do funcionário
+);
+
+-- Adiciona ID automático como chave primária
+ALTER TABLE funcionarios
+ADD COLUMN id INT PRIMARY KEY AUTO_INCREMENT FIRST;
+
+
+-- PARTE 3 - INSERINDO FUNCIONÁRIO
+
+-- Insere funcionário na tabela
+INSERT INTO funcionarios (nome, cargo, salario)
+VALUES ('Carlos Silva', 'Analista', 3500.00);
+
+
+-- PARTE 4 - RENOMEANDO COLUNA
+
+-- Renomeia coluna salario para remuneracao
+ALTER TABLE funcionarios
+CHANGE COLUMN salario remuneracao DECIMAL(10,2);

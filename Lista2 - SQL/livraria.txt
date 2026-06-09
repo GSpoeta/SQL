@@ -1,0 +1,41 @@
+-- PARTE 1 - CRIANDO E SELECIONANDO O BANCO
+
+-- Cria banco livraria
+CREATE DATABASE IF NOT EXISTS livraria;
+
+-- Seleciona o banco
+USE livraria;
+
+
+-- PARTE 2 - CRIANDO E MODIFICANDO TABELA LIVROS
+
+-- Cria tabela livros
+CREATE TABLE livros (
+    titulo VARCHAR(100), -- Título do livro
+    autor VARCHAR(100), -- Nome do autor
+    ano_publicacao YEAR -- Ano de publicação
+);
+
+-- Adiciona ID automático no início
+ALTER TABLE livros
+ADD COLUMN id INT PRIMARY KEY AUTO_INCREMENT FIRST;
+
+-- Adiciona coluna estoque com padrão 0
+ALTER TABLE livros
+ADD COLUMN estoque INT DEFAULT 0;
+
+
+-- PARTE 3 - INSERINDO LIVROS
+
+-- Insere livros na tabela
+INSERT INTO livros (titulo, autor, ano_publicacao, estoque)
+VALUES
+('Dom Casmurro', 'Machado de Assis', 1899, 10),
+('O Pequeno Príncipe', 'Antoine de Saint-Exupéry', 1943, 5),
+('1984', 'George Orwell', 1949, 8);
+
+
+-- PARTE 4 - REMOVENDO TABELA
+
+-- Remove tabela livros caso exista
+DROP TABLE IF EXISTS livros;

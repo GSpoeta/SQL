@@ -1,0 +1,36 @@
+-- Cria banco de dados "escola" com suporte a caracteres acentuados
+CREATE DATABASE escola
+default CHARACTER SET utf8mb4
+default COLLATE utf8mb4_unicode_ci;
+
+-- Selecionar o banco de dados
+USE escola;
+
+--  Criar tabela "alunos"
+CREATE TABLE alunos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    data_nascimento DATE,
+    turma VARCHAR(10),
+    email VARCHAR(100)
+);
+
+-- Insere um aluno na tabela "alunos"
+INSERT INTO alunos (nome, data_nascimento, turma, email)
+VALUES ('João Silva', '2005-03-15', '8A', 'joao.silva@email.com');
+
+
+
+-- Cria tabela "professores"
+CREATE TABLE professores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    disciplina VARCHAR(100),
+    salario DECIMAL(7,2)
+);
+
+-- Insere dois professores
+INSERT INTO professores (nome, disciplina, salario)
+VALUES
+('Maria Oliveira', 'Matemática', 4500.50),
+('Carlos Souza', 'História', 3800.75);

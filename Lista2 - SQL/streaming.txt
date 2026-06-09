@@ -1,0 +1,29 @@
+-- PARTE 1 - CRIANDO E SELECIONANDO O BANCO
+
+CREATE TABLE streaming
+USE streaming;
+
+
+-- PARTE 2 - MODIFICANDO TABELA SERIES
+
+-- Adiciona coluna classificacao
+ALTER TABLE series
+ADD COLUMN classificacao INT;
+
+-- Modifica tipo da coluna genero
+ALTER TABLE series
+MODIFY COLUMN genero VARCHAR(100);
+
+-- Renomeia coluna num_temporadas para temporadas
+ALTER TABLE series
+CHANGE COLUMN num_temporadas temporadas INT;
+
+-- Adiciona restrição UNIQUE no título
+ALTER TABLE series
+ADD UNIQUE (titulo);
+
+
+-- PARTE 3 - VERIFICANDO DADOS
+
+-- Mostra todos os dados da tabela
+SELECT * FROM series;

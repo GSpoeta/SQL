@@ -1,0 +1,76 @@
+
+-- PARTE 1 - CRIANDO E SELECIONANDO O BANCO
+
+
+-- Cria banco ecommerce com padrão UTF8
+CREATE DATABASE ecommerce
+DEFAULT CHARACTER SET utf8mb4
+DEFAULT COLLATE utf8mb4_general_ci;
+
+-- Seleciona o banco
+USE ecommerce;
+
+
+
+-- PARTE 2 - CRIANDO E MODIFICANDO TABELA PRODUTOS
+
+
+-- Cria tabela produtos
+CREATE TABLE produtos (
+    id INT PRIMARY KEY AUTO_INCREMENT, -- ID automático
+    nome VARCHAR(100), -- Nome do produto
+    preco DECIMAL(10,2) -- Preço
+);
+
+-- Adiciona coluna descricao
+ALTER TABLE produtos
+ADD COLUMN descricao VARCHAR(255) AFTER nome;
+
+-- Insere produto
+INSERT INTO produtos (nome, descricao, preco)
+VALUES ('Camiseta', 'Camiseta de algodão, tamanho M', 29.90);
+
+-- Remove coluna descricao
+ALTER TABLE produtos
+DROP COLUMN descricao;
+
+
+
+-- PARTE 3 - CRIANDO E MODIFICANDO TABELA CLIENTES
+
+
+-- Cria tabela clientes
+CREATE TABLE clientes (
+    id INT PRIMARY KEY AUTO_INCREMENT, -- ID automático
+    nome VARCHAR(100) -- Nome do cliente
+);
+
+-- Adiciona email e telefone
+ALTER TABLE clientes
+ADD COLUMN email VARCHAR(100) FIRST,
+ADD COLUMN telefone BIGINT UNSIGNED AFTER nome;
+
+-- Insere clientes
+INSERT INTO clientes (email, nome, telefone)
+VALUES
+('joao@email.com', 'João', 51999999999),
+('maria@email.com', 'Maria', 51988888888);
+
+-- Renomeia tabela clientes para usuarios
+ALTER TABLE clientes
+RENAME TO usuarios;
+
+
+
+-- PARTE 4 - CONSULTAS E VISUALIZAÇÃO
+
+
+-- Mostra tabelas do banco
+SHOW TABLES;
+
+-- Mostra estrutura da tabela usuarios
+DESCRIBE usuarios;
+
+-- Mostra dados das tabelas
+SELECT * FROM usuarios;
+SELECT * FROM produtos;

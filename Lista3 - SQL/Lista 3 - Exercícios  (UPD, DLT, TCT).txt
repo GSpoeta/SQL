@@ -1,0 +1,95 @@
+--  1 CRIAÇÃO DO BANCO E TABELAS
+
+CREATE DATABASE escola;
+
+USE escola;
+
+-- 2 Tabela alunos
+CREATE TABLE alunos (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100),
+    data_nascimento DATE,
+    turma VARCHAR(10),
+    email VARCHAR(100)
+);
+
+-- 3 Inserindo alunos
+INSERT INTO alunos (nome, data_nascimento, turma, email)
+VALUES
+('João Silva', '2008-05-10', '8A', 'joao@email.com'),
+('Maria Souza', '2007-09-15', '8B', 'maria@email.com'),
+('Carlos Lima', '2008-01-20', '8C', 'carlos@email.com'),
+('Ana Costa', '2007-11-30', '8B', NULL),
+('Pedro Alves', '2008-03-12', '9A', 'pedro@email.com');
+
+-- 4 Atualizar turma do aluno ID 3
+UPDATE alunos
+SET turma = '9A'
+WHERE id = 3;
+
+-- 5 Remover alunos da turma 8B
+DELETE FROM alunos
+WHERE turma = '8B';
+
+-- 6 Atualizar email do aluno Joao Silva
+UPDATE alunos
+SET email = 'joaosilva@novoemail.com'
+WHERE nome = 'Joao Silva';
+
+-- 7 Remover aluno ID 5
+DELETE FROM alunos
+WHERE id = 5;
+
+-- 8 Atualizar data de nascimento para 1 ano antes
+SET SQL_SAFE_UPDATES = 0;
+
+UPDATE alunos
+SET data_nascimento = DATE_SUB(data_nascimento, INTERVAL 1 YEAR);
+
+-- 9 Remover alunos sem email
+DELETE FROM alunos
+WHERE email IS NULL;
+
+SET SQL_SAFE_UPDATES = 1;
+
+-- 10 TABELA PROFESSORES
+
+CREATE TABLE professores (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100),
+    disciplina VARCHAR(100),
+    cargo VARCHAR(50),
+    salario DECIMAL(10,2)
+);
+
+-- 11 Inserindo professores
+INSERT INTO professores (nome, disciplina, cargo, salario)
+VALUES
+('Carlos Henrique', 'Matematica', 'Professor', 4500.00),
+('Fernanda Lima', 'Portugues', 'Professor', 5200.00),
+('Ricardo Alves', 'Historia', 'Professor', 6000.00),
+('Juliana Costa', 'Geografia', 'Professor', 4800.00);
+
+-- 12 Aumento de 10% para os 2 primeiros professores
+UPDATE professores
+SET salario = salario * 1.10
+WHERE id IN (1,2);
+
+-- 13 Atualizar cargo para Gerente dos 2 com salario acima de 5000
+UPDATE professores
+SET cargo = 'Gerente'
+WHERE salario > 5001
+LIMIT 2;
+
+-- 14 Remover professores com ID entre 1 e 3
+DELETE FROM professores
+WHERE id BETWEEN 1 AND 3;
+
+-- 15 Remove todos os registros da tabela alunos
+TRUNCATE TABLE alunos;
+
+-- 16  Consultas finais
+
+SELECT * FROM alunos;
+
+SELECT * FROM professores;

@@ -1,0 +1,168 @@
+-- criando banco da escola
+CREATE DATABASE escola;
+USE escola;
+
+-- tabela dos alunos
+CREATE TABLE alunos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    data_nascimento DATE,
+    turma VARCHAR(10),
+    email VARCHAR(100)
+);
+
+-- tabela professores
+CREATE TABLE professores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    disciplina VARCHAR(100),
+    salario DECIMAL(10,2),
+    email VARCHAR(100)
+);
+
+-- criando banco biblioteca
+CREATE DATABASE biblioteca;
+USE biblioteca;
+
+-- tabela livros da biblioteca
+CREATE TABLE livros (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150),
+    autor VARCHAR(100),
+    genero VARCHAR(100),
+    ano_publicacao INT,
+    disponivel BOOLEAN
+);
+
+-- banco da empresa
+CREATE DATABASE empresa;
+USE empresa;
+
+-- tabela funcionarios
+CREATE TABLE funcionarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100),
+    cargo VARCHAR(100),
+    salario DECIMAL(10,2),
+    data_admissao DATE
+);
+
+-- voltando pra escola
+USE escola;
+
+-- adicionando alunos
+INSERT INTO alunos (nome, data_nascimento, turma, email)
+VALUES
+('Maria Silva', '2004-05-10', '8A', 'maria@gmail.com'),
+('João Souza', '2001-03-20', '9B', 'joaosouza@gmail.com'),
+('Ana Lima', '2005-08-15', '7C', 'analima@gmail.com');
+
+-- add professores
+INSERT INTO professores (nome, disciplina, salario, email)
+VALUES
+('Carlos Silva', 'Matemática', 3500.00, 'carlos@gmail.com'),
+('Fernanda Rocha', 'Física', 4200.00, 'fernanda@gmail.com'),
+('Marcos Lima', 'História', 2800.00, 'marcos@gmail.com');
+
+-- indo pra biblioteca
+USE biblioteca;
+
+-- adicionando livros
+INSERT INTO livros (titulo, autor, genero, ano_publicacao, disponivel)
+VALUES
+('Amor e Vida', 'Paulo Henrique', 'Romance', 1998, TRUE),
+('Guerra dos Tronos', 'George R.R. Martin', 'Fantasia', 1996, TRUE),
+('Banco de Dados Completo', 'Pedro Alves', 'Tecnologia', 2018, FALSE);
+
+-- indo pra empresa
+USE empresa;
+
+-- inserindo funcionarios
+INSERT INTO funcionarios (nome, cargo, salario, data_admissao)
+VALUES
+('Lucas Martins', 'Gerente', 7000.00, '2020-01-10'),
+('Paulo Silva', 'Analista', 4500.00, '2021-06-15'),
+('Mariana Costa', 'Vendas', 3000.00, '2023-02-01');
+
+-- consultas da escola
+USE escola;
+
+SELECT * FROM alunos;
+
+-- procurando aluno especifico
+SELECT * FROM alunos
+WHERE nome = 'João Souza';
+
+-- ordem decresente
+SELECT * FROM alunos
+ORDER BY nome DESC;
+
+-- mostrando apenas nome e email
+SELECT nome, email FROM alunos;
+
+-- biblioteca
+USE biblioteca;
+
+SELECT * FROM livros
+WHERE ano_publicacao <= 2016;
+
+-- professores salario maior q 3000
+USE escola;
+
+SELECT * FROM professores
+WHERE salario > 3000;
+
+-- livros entre 1990 e 2000
+USE biblioteca;
+
+SELECT * FROM livros
+WHERE ano_publicacao BETWEEN 1990 AND 2000;
+
+-- alunos da turma 9B
+USE escola;
+
+SELECT * FROM alunos
+WHERE turma = '9B'
+AND YEAR(data_nascimento) > 2000;
+
+-- professores matematica ou fisica
+SELECT * FROM professores
+WHERE disciplina = 'Matemática'
+OR disciplina = 'Física';
+
+-- empresa
+USE empresa;
+
+SELECT * FROM funcionarios
+WHERE cargo IN ('Gerente', 'Analista');
+
+-- unindo nomes
+USE escola;
+
+SELECT nome FROM alunos
+UNION
+SELECT nome FROM professores;
+
+-- procurando as maria%,  achei -> https://youtu.be/RKb9WiYcfLM?si=78pwoPsMYqNMkih3 
+SELECT * FROM alunos
+WHERE nome LIKE 'Maria%';
+
+-- atualizando email
+UPDATE alunos
+SET email = 'novoemail@gmail.com'
+WHERE nome = 'Maria Silva';
+
+-- turmas sem repeti
+SELECT DISTINCT turma FROM alunos;
+
+-- quantidade alunos por turma
+SELECT turma, COUNT(*) AS quantidade_alunos
+FROM alunos
+GROUP BY turma;
+
+-- media salarial professores
+SELECT
+AVG(salario) AS media_salarial,
+MAX(salario) AS maior_salario,
+MIN(salario) AS menor_salario
+FROM professores;

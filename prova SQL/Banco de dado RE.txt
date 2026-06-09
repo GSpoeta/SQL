@@ -1,0 +1,142 @@
+-- Banco de dado ; RE
+
+CREATE DATABASE empresa_games_RE;
+USE empresa_games_RE;
+
+-- Tabela salas
+
+CREATE TABLE salas (
+    id_sala INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    nome_sala VARCHAR(100) NOT NULL,
+
+    andar INT NOT NULL
+);
+
+-- Tabela personagens
+
+CREATE TABLE personagens (
+    id_personagem INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    nome_personagem VARCHAR(100) NOT NULL UNIQUE,
+
+    vida TINYINT UNSIGNED NOT NULL,
+
+    personagem_principal BOOLEAN NOT NULL
+);
+
+-- Tabela itens
+
+CREATE TABLE itens (
+    id_item INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    nome_item VARCHAR(100) NOT NULL,
+
+    tipo_item VARCHAR(50) NOT NULL,
+
+    espaco_inventario TINYINT UNSIGNED NOT NULL,
+
+    id_sala INT UNSIGNED NOT NULL,
+
+    CONSTRAINT fk_item_sala
+        FOREIGN KEY (id_sala)
+        REFERENCES salas(id_sala)
+);
+
+-- Tabela inventario
+
+CREATE TABLE inventario (
+    id_inventario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    quantidade TINYINT UNSIGNED NOT NULL,
+
+    id_personagem INT UNSIGNED NOT NULL,
+
+    id_item INT UNSIGNED NOT NULL,
+
+    CONSTRAINT fk_inventario_personagem
+        FOREIGN KEY (id_personagem)
+        REFERENCES personagens(id_personagem),
+
+    CONSTRAINT fk_inventario_item
+        FOREIGN KEY (id_item)
+        REFERENCES itens(id_item)
+);
+
+-- Tabela inimigos
+
+CREATE TABLE inimigos (
+    id_inimigo INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    nome_inimigo VARCHAR(100) NOT NULL,
+
+    vida INT UNSIGNED NOT NULL,
+
+    localizacao VARCHAR(100) NOT NULL,
+
+    id_sala INT UNSIGNED NOT NULL,
+
+    CONSTRAINT fk_inimigo_sala
+        FOREIGN KEY (id_sala)
+        REFERENCES salas(id_sala)
+);
+
+-- Cadastro de salas
+
+INSERT INTO salas
+(nome_sala, andar)
+VALUES
+('Garagem', 1),
+('Sala de Jantar', 1),
+('Escritorio', 2),
+('Laboratorio', 2),
+('Biblioteca', 3);
+
+-- Cadastro de personagens
+
+INSERT INTO personagens
+(nome_personagem, vida, personagem_principal)
+VALUES
+('derick', 100, TRUE),
+('pietro', 100, TRUE),
+('jason', 90, FALSE);
+
+-- Cadastro de itens
+
+INSERT INTO itens
+(nome_item, tipo_item, espaco_inventario, id_sala)
+VALUES
+('Erva Verde', 'Cura', 1, 1),
+('Munição de Pistola', 'Municao', 1, 1),
+('Munição de Escopeta', 'Municao', 2, 4),
+('Chave do Segundo Andar', 'Chave', 1, 3),
+('Emblema de Ouro', 'Tesouro', 1, 5);
+
+-- Cadastro de inimigos
+
+INSERT INTO inimigos
+(nome_inimigo, vida, localizacao, id_sala)
+VALUES
+('Zombie', 100, 'Garagem', 1),
+('Cerberus', 120, 'Corredor Norte', 2),
+('boss', 250, 'Laboratorio', 4),
+('Criminoso', 180, 'Biblioteca', 5);
+
+-- Atualizaçao de item
+
+UPDATE itens
+SET nome_item = 'Munição de Escopeta Avançada'
+WHERE id_item = 5;
+
+-- Itens encontrados nas salas
+
+SELECT
+    i.nome_item AS Item,
+    i.tipo_item AS Tipo,
+    s.nome_sala AS Sala,
+    s.andar AS Andar
+FROM itens i
+INNER JOIN salas s
+    ON i.id_sala = s.id_sala;
+
+

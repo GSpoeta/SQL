@@ -1,0 +1,114 @@
+CREATE DATABASE exercicios_fk;
+USE exercicios_fk;
+
+
+-- DESENHOS ANIMADOS
+
+
+CREATE TABLE desenhos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    criador VARCHAR(100),
+    ano_lancamento INT
+);
+
+CREATE TABLE personagens (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    idade INT,
+    desenho_id INT,
+    FOREIGN KEY (desenho_id) REFERENCES desenhos(id)
+);
+
+INSERT INTO desenhos (nome, criador, ano_lancamento) VALUES
+('Bob Esponja', 'Stephen Hillenburg', 1999),
+('Os Simpsons', 'Matt Groening', 1989),
+('Pica-Pau', 'Walter Lantz', 1940),
+('Tom e Jerry', 'William Hanna', 1940);
+
+INSERT INTO personagens (nome, idade, desenho_id) VALUES
+('Bob Esponja', 25, 1),
+('Patrick', 27, 1),
+('Homer Simpson', 39, 2),
+('Bart Simpson', 10, 2),
+('Pica-Pau', 20, 3),
+('Tom', 15, 4),
+('Jerry', 12, 4);
+
+
+-- MÚSICA
+
+CREATE TABLE artistas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    genero VARCHAR(50)
+);
+
+CREATE TABLE albuns (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    ano_lancamento INT,
+    artista_id INT,
+    FOREIGN KEY (artista_id) REFERENCES artistas(id)
+);
+
+INSERT INTO artistas (nome, genero) VALUES
+('Michael Jackson', 'Pop'),
+('Legiao Urbana', 'Rock'),
+('Queen', 'Rock'),
+('Anitta', 'Pop');
+
+INSERT INTO albuns (titulo, ano_lancamento, artista_id) VALUES
+('Thriller', 1982, 1),
+('Bad', 1987, 1),
+('Dangerous', 1991, 1),
+('History', 1995, 1),
+('Dois', 1986, 2),
+('Que Pais e Este', 1987, 2),
+('A Night at the Opera', 1975, 3),
+('Jazz', 1978, 3),
+('Versions of Me', 2022, 4);
+
+
+-- LIVROS
+
+
+CREATE TABLE autores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    nacionalidade VARCHAR(50)
+);
+
+CREATE TABLE livros (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    genero VARCHAR(50),
+    autor_id INT,
+    FOREIGN KEY (autor_id) REFERENCES autores(id)
+);
+
+INSERT INTO autores (nome, nacionalidade) VALUES
+('Machado de Assis', 'Brasileira'),
+('Monteiro Lobato', 'Brasileira'),
+('J. K. Rowling', 'Britanica'),
+('George Orwell', 'Britanica');
+
+INSERT INTO livros (titulo, genero, autor_id) VALUES
+('Dom Casmurro', 'Romance', 1),
+('Memorias Postumas de Bras Cubas', 'Romance', 1),
+('Sitio do Picapau Amarelo', 'Infantil', 2),
+('Harry Potter e a Pedra Filosofal', 'Fantasia', 3),
+('Harry Potter e a Camara Secreta', 'Fantasia', 3),
+('1984', 'Ficcao', 4),
+('A Revolucao dos Bichos', 'Satira', 4);
+
+-- Verificação dos dados
+
+SELECT * FROM desenhos;
+SELECT * FROM personagens;
+
+SELECT * FROM artistas;
+SELECT * FROM albuns;
+
+SELECT * FROM autores;
+SELECT * FROM livros;
